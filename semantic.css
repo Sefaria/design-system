@@ -99,13 +99,13 @@
 
   /* Feedback: warning */
   --feedback-warning: var(--core-validation-yellow-700);
-  --feedback-warning-text: var(--core-validation-yellow-700);
+  --feedback-warning-text: var(--core-validation-yellow-1000);
   --feedback-warning-border: var(--core-validation-yellow-700);
   --feedback-warning-background: var(--core-validation-yellow-100);
 
   /* Feedback: success */
   --feedback-success: var(--core-brand-green-700);
-  --feedback-success-text: var(--core-validation-green-800);
+  --feedback-success-text: var(--core-validation-green-1000);
   --feedback-success-border: var(--core-validation-green-800);
   --feedback-success-background: var(--core-brand-green-100);
 
