@@ -55,6 +55,10 @@
   --core-base-black: #000000;
   --core-base-transparent: #FFFFFF00;
 
+  /* See-through base colors: --core-base-<color>-alpha-<opacity %>. "alpha" keeps the number from
+     reading as a ramp step (gray-400 is a shade; black-alpha-40 is black at 40% opacity). */
+  --core-base-black-alpha-40: #00000066;
+
   /* Neutral gray */
   --core-neutral-gray-50: #FAFAFA;
   --core-neutral-gray-100: #EEEEEE;

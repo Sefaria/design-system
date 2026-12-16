@@ -85,6 +85,9 @@
   --surface-selected-accent: var(--core-blue-200);
   --surface-highlighted: var(--core-navy-200);
   --surface-inverse: var(--core-navy-900);
+  /* Dims the page behind a modal layer: dialogs, sheets and drawers. Variants go in as
+     --surface-backdrop-strong / -light; dark mode and Sheets/DevPortal repoint this same name. */
+  --surface-backdrop: var(--core-base-black-alpha-40);
 
   /* Border */
   --border-default: var(--core-neutral-gray-200);
