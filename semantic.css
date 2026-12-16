@@ -38,6 +38,15 @@
   --border-width-medium: var(--global-border-width-150);
   --border-width-thick: var(--global-border-width-200);
 
+  /* Radius (multiples of 4px only) */
+  --radius-none: var(--global-dimension-0);
+  --radius-xsmall: var(--global-dimension-50);
+  --radius-small: var(--global-dimension-100);
+  --radius-medium: var(--global-dimension-150);
+  --radius-large: var(--global-dimension-200);
+  --radius-xlarge: var(--global-dimension-250);
+  --radius-full: var(--global-radius-full); /* pills, and circles on square elements */
+
   /* Icon size */
   --icon-small: var(--global-dimension-150);
   --icon-medium: var(--global-dimension-225);
