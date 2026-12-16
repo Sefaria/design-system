@@ -60,7 +60,6 @@
   --text-inverse: var(--core-base-white);
   --text-link: var(--core-navy-700);
   --text-link-hover: var(--core-navy-800);
-  --text-link-hovered: var(--core-navy-800); /* deprecated: use --text-link-hover; removed in a later release */
 
   /* Icon */
   --icon-default: var(--core-neutral-gray-1000);

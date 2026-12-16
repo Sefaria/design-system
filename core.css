@@ -49,7 +49,6 @@
   --shadow-large: 0 16px 32px 0 rgb(13 3 32 / 0.16), 0 1px 2px 0 rgb(0 0 0 / 0.08);
   --shadow-xlarge: 0 40px 80px 0 rgb(0 0 0 / 0.18), 0 1px 2px 0 rgb(0 0 0 / 0.08);
   --shadow-2xlarge: 0 0 10px -1px rgb(83 83 83 / 0.4), 0 8px 16px 0 rgb(31 31 31 / 0.05), 0 1px 2px 0 rgb(31 31 31 / 0.04);
-  --shadow-xxlarge: 0 0 10px -1px rgb(83 83 83 / 0.4), 0 8px 16px 0 rgb(31 31 31 / 0.05), 0 1px 2px 0 rgb(31 31 31 / 0.04); /* deprecated: use --shadow-2xlarge; removed in a later release */
 
   /* Base */
   --core-base-white: #FFFFFF;
