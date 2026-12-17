@@ -38,6 +38,15 @@
   --border-width-medium: var(--global-border-width-150);
   --border-width-thick: var(--global-border-width-200);
 
+  /* Radius (multiples of 4px only) */
+  --radius-none: var(--global-dimension-0);
+  --radius-xsmall: var(--global-dimension-50);
+  --radius-small: var(--global-dimension-100);
+  --radius-medium: var(--global-dimension-150);
+  --radius-large: var(--global-dimension-200);
+  --radius-xlarge: var(--global-dimension-250);
+  --radius-full: var(--global-radius-full); /* pills, and circles on square elements */
+
   /* Icon size */
   --icon-small: var(--global-dimension-150);
   --icon-medium: var(--global-dimension-225);
@@ -51,7 +60,6 @@
   --text-inverse: var(--core-base-white);
   --text-link: var(--core-navy-700);
   --text-link-hover: var(--core-navy-800);
-  --text-link-hovered: var(--core-navy-800); /* deprecated: use --text-link-hover; removed in a later release */
 
   /* Icon */
   --icon-default: var(--core-neutral-gray-1000);
@@ -77,6 +85,9 @@
   --surface-selected-accent: var(--core-blue-200);
   --surface-highlighted: var(--core-navy-200);
   --surface-inverse: var(--core-navy-900);
+  /* Dims the page behind a modal layer: dialogs, sheets and drawers. Variants go in as
+     --surface-backdrop-strong / -light; dark mode and Sheets/DevPortal repoint this same name. */
+  --surface-backdrop: var(--core-base-black-alpha-40);
 
   /* Border */
   --border-default: var(--core-neutral-gray-200);

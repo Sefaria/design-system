@@ -40,18 +40,24 @@
   --global-border-width-200: 2px;
   --global-border-width-400: 4px;
 
+  /* Radius: a fully rounded corner, not on the dimension scale (other radii use --global-dimension-*) */
+  --global-radius-full: 9999px;
+
   /* Shadows (Foundations effect styles Shadows/shadow-*) */
   --shadow-small: 0 8px 16px 0 rgb(31 31 31 / 0.05), 0 1px 2px 0 rgb(31 31 31 / 0.04), 0 0 10px -1px rgb(83 83 83 / 0.04);
   --shadow-medium: 0 10px 20px 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.08);
   --shadow-large: 0 16px 32px 0 rgb(13 3 32 / 0.16), 0 1px 2px 0 rgb(0 0 0 / 0.08);
   --shadow-xlarge: 0 40px 80px 0 rgb(0 0 0 / 0.18), 0 1px 2px 0 rgb(0 0 0 / 0.08);
   --shadow-2xlarge: 0 0 10px -1px rgb(83 83 83 / 0.4), 0 8px 16px 0 rgb(31 31 31 / 0.05), 0 1px 2px 0 rgb(31 31 31 / 0.04);
-  --shadow-xxlarge: 0 0 10px -1px rgb(83 83 83 / 0.4), 0 8px 16px 0 rgb(31 31 31 / 0.05), 0 1px 2px 0 rgb(31 31 31 / 0.04); /* deprecated: use --shadow-2xlarge; removed in a later release */
 
   /* Base */
   --core-base-white: #FFFFFF;
   --core-base-black: #000000;
   --core-base-transparent: #FFFFFF00;
+
+  /* See-through base colors: --core-base-<color>-alpha-<opacity %>. "alpha" keeps the number from
+     reading as a ramp step (gray-400 is a shade; black-alpha-40 is black at 40% opacity). */
+  --core-base-black-alpha-40: #00000066;
 
   /* Neutral gray */
   --core-neutral-gray-50: #FAFAFA;
