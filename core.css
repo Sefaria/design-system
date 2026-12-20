@@ -63,6 +63,18 @@
   --global-line-height-140: 1.4;
   --global-line-height-160: 1.6;
 
+  /* Font families, copied from Reader Next's stacks (reader-next/src/ui/tokens/tokens.css), which follow
+     Sefaria-Project's static/css/fonts.scss. Cardo, Meltho and Noto Color Emoji only draw the characters
+     their @font-face unicode-range allows (Greek and combining marks, Syriac, flag emoji), so Latin falls
+     through to Adobe Garamond and Hebrew to Taamey Frank. A product that loads Cardo for every character
+     would set English in Cardo. */
+  --global-font-family-sans-en: "Roboto", "Helvetica Neue", Helvetica, sans-serif;
+  --global-font-family-sans-he: "Heebo", "Roboto", sans-serif;
+  --global-font-family-serif-en: "Cardo", "Meltho", "adobe-garamond-pro", "Taamey Frank", "Crimson Text", Georgia, "Times New Roman", serif;
+  --global-font-family-serif-he: "Noto Color Emoji", "Taamey Frank", "Cardo", "adobe-garamond-pro", "Crimson Text", "Times New Roman", serif;
+  --global-font-family-secondary-en: "Miriam Libre", "Roboto", "Helvetica Neue", Helvetica, sans-serif;
+  --global-font-family-secondary-he: "Miriam Libre", "Heebo", "Roboto", sans-serif;
+
   /* Shadows (Foundations effect styles Shadows/shadow-*) */
   --shadow-small: 0 8px 16px 0 rgb(31 31 31 / 0.05), 0 1px 2px 0 rgb(31 31 31 / 0.04), 0 0 10px -1px rgb(83 83 83 / 0.04);
   --shadow-medium: 0 10px 20px 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.08);
