@@ -70,17 +70,6 @@
   --global-font-size-1000: 40px;
   --global-font-size-1200: 48px;
 
-  /* Line heights: unitless, number = ratio x 100 (1.4 is 140). Taken from what products use today;
-     expect to consolidate to fewer later. */
-  --global-line-height-100: 1;
-  --global-line-height-120: 1.2;
-  --global-line-height-125: 1.25;
-  --global-line-height-130: 1.3;
-  --global-line-height-140: 1.4;
-  --global-line-height-145: 1.45;
-  --global-line-height-150: 1.5;
-  --global-line-height-160: 1.6;
-
   /* Font families, copied from Reader Next's stacks (reader-next/src/ui/tokens/tokens.css), which follow
      Sefaria-Project's static/css/fonts.scss. Cardo, Meltho and Noto Color Emoji only draw the characters
      their @font-face unicode-range allows (Greek and combining marks, Syriac, flag emoji), so Latin falls
