@@ -32,6 +32,8 @@ Every block uses the selector `:root, :host`: on a page `:root` matches, inside 
 
 Products pin a tag; their CI checks that the lockfile installs that tag's commit and that the version isn't older than the base branch's. The CSS is copied into the product's build, so nothing is fetched at runtime (except a preview, outside production) and a rebuild gives the same result.
 
+The serif font tokens (`--global-font-family-serif-en`, `-serif-he`) need the product to declare range-limited `@font-face` rules for Cardo, Meltho and Noto Color Emoji first; see the comment above them in `core.css`.
+
 To try local changes in a product, `npm link` this checkout there and restart its dev server (Vite doesn't watch `node_modules`). `npm link` rewrites `package.json` and the lockfile: restore them (`npm install github:Sefaria/design-system#vX.Y.Z`) before committing.
 
 ## Setup (once)
