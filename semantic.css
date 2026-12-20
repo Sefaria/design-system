@@ -93,8 +93,15 @@
   --border-default: var(--core-neutral-gray-200);
   --border-subtle: var(--core-neutral-gray-100);
   --border-strong: var(--core-navy-700);
+  /* A neutral border that stays visible against the page: callout cards, their carets, accent bars. */
+  --border-emphasis: var(--core-neutral-gray-300);
+  /* Deprecated: use --focus-ring for keyboard focus, --border-emphasis for a visible gray border.
+     Its gray is 1.6:1 on white, too light for a focus indicator. Removed in a later major release. */
   --border-focus: var(--core-neutral-gray-300);
   --border-transparent: var(--core-base-transparent);
+
+  /* Focus: the keyboard focus ring (outline on :focus-visible). */
+  --focus-ring: var(--core-blue-700);
 
   /* Module (the product's own color: Library navy; Sheets and DevPortal modes not added yet) */
   --module-primary: var(--core-navy-700);
