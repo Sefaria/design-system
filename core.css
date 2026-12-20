@@ -44,14 +44,14 @@
   --global-radius-full: 9999px;
 
   /* Z-index values: the number is the value, so any whole number has a slot. Products use the
-     semantic --layer-* names, not these. */
+     semantic --layer-* names, not these. 1001, 9999 and 10000 are kept from today's products. */
   --global-z-index-0: 0;
   --global-z-index-10: 10;
   --global-z-index-100: 100;
   --global-z-index-1000: 1000;
-  --global-z-index-1100: 1100;
+  --global-z-index-1001: 1001;
   --global-z-index-2000: 2000;
-  --global-z-index-9000: 9000;
+  --global-z-index-9999: 9999;
   --global-z-index-10000: 10000;
   --global-z-index-11000: 11000;
 
@@ -70,9 +70,15 @@
   --global-font-size-1000: 40px;
   --global-font-size-1200: 48px;
 
-  /* Line heights: unitless, number = ratio x 100 (1.4 is 140) */
+  /* Line heights: unitless, number = ratio x 100 (1.4 is 140). Taken from what products use today;
+     expect to consolidate to fewer later. */
+  --global-line-height-100: 1;
   --global-line-height-120: 1.2;
+  --global-line-height-125: 1.25;
+  --global-line-height-130: 1.3;
   --global-line-height-140: 1.4;
+  --global-line-height-145: 1.45;
+  --global-line-height-150: 1.5;
   --global-line-height-160: 1.6;
 
   /* Font families, copied from Reader Next's stacks (reader-next/src/ui/tokens/tokens.css), which follow

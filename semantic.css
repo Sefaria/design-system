@@ -160,16 +160,18 @@
   --category-beit-midrash-grey: var(--core-neutral-gray-800);
 
   /* Layers (z-index) for things that escape their component: sticky, fixed and portaled UI.
-     Tiers are 1000 apart and layers within a tier at least 100 apart, so a new layer fits between
-     any two (e.g. 1500). Use calc(var(--layer-x) + 1) only for "just above x". Stacking inside a
-     component (z-index 1 to 9) doesn't need a token. */
+     Header, overlay and modal keep the values Sefaria, Reader Next and the Library Assistant use
+     today (1001, 9999, 10000), so switching to them changes no stacking. The other layers leave
+     gaps so a new layer fits between (e.g. 1500, 5000); there is no slot between overlay and modal.
+     Use calc(var(--layer-x) + 1) only for "just above x". Stacking inside a component (z-index
+     1 to 9) doesn't need a token. */
   --layer-base: var(--global-z-index-0);
   --layer-raised: var(--global-z-index-10);
   --layer-sticky: var(--global-z-index-100);
   --layer-shell: var(--global-z-index-1000);
-  --layer-header: var(--global-z-index-1100);
+  --layer-header: var(--global-z-index-1001);
   --layer-sheet: var(--global-z-index-2000);
-  --layer-overlay: var(--global-z-index-9000);
+  --layer-overlay: var(--global-z-index-9999);
   --layer-modal: var(--global-z-index-10000);
   --layer-toast: var(--global-z-index-11000);
 }
