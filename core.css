@@ -43,6 +43,26 @@
   /* Radius: a fully rounded corner, not on the dimension scale (other radii use --global-dimension-*) */
   --global-radius-full: 9999px;
 
+  /* Font sizes: number = px x 25 (14px is 350), so every whole px has a slot. Note the dimension
+     scale counts differently (px / 8 x 100: 16px is dimension-200, but font-size-400). */
+  --global-font-size-300: 12px;
+  --global-font-size-325: 13px;
+  --global-font-size-350: 14px;
+  --global-font-size-400: 16px;
+  --global-font-size-450: 18px;
+  --global-font-size-500: 20px;
+  --global-font-size-550: 22px;
+  --global-font-size-600: 24px;
+  --global-font-size-750: 30px;
+  --global-font-size-800: 32px;
+  --global-font-size-1000: 40px;
+  --global-font-size-1200: 48px;
+
+  /* Line heights: unitless, number = ratio x 100 (1.4 is 140) */
+  --global-line-height-120: 1.2;
+  --global-line-height-140: 1.4;
+  --global-line-height-160: 1.6;
+
   /* Shadows (Foundations effect styles Shadows/shadow-*) */
   --shadow-small: 0 8px 16px 0 rgb(31 31 31 / 0.05), 0 1px 2px 0 rgb(31 31 31 / 0.04), 0 0 10px -1px rgb(83 83 83 / 0.04);
   --shadow-medium: 0 10px 20px 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.08);
