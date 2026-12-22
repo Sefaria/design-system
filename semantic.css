@@ -10,7 +10,8 @@
  * (--core-*, --global-*, --shadow-*), so a name without one is the one products use.
  *
  * Rules (checked by `npm run check`):
- * - Every value is var(--a-core-token), pointing at a token defined in core.css.
+ * - Every value is var(--a-core-token), pointing at a token defined in core.css. The exception is
+ *   layers (--layer-*), which hold a whole number directly: z-index isn't themed.
  * - Every block uses the selector `:root, :host` (see core.css).
  */
 
@@ -165,13 +166,13 @@
      gaps so a new layer fits between (e.g. 1500, 5000); there is no slot between overlay and modal.
      Use calc(var(--layer-x) + 1) only for "just above x". Stacking inside a component (z-index
      1 to 9) doesn't need a token. */
-  --layer-base: var(--global-z-index-0);
-  --layer-raised: var(--global-z-index-10);
-  --layer-sticky: var(--global-z-index-100);
-  --layer-shell: var(--global-z-index-1000);
-  --layer-header: var(--global-z-index-1001);
-  --layer-sheet: var(--global-z-index-2000);
-  --layer-overlay: var(--global-z-index-9999);
-  --layer-modal: var(--global-z-index-10000);
-  --layer-toast: var(--global-z-index-11000);
+  --layer-base: 0;
+  --layer-raised: 10;
+  --layer-sticky: 100;
+  --layer-shell: 1000;
+  --layer-header: 1001;
+  --layer-sheet: 2000;
+  --layer-overlay: 9999;
+  --layer-modal: 10000;
+  --layer-toast: 11000;
 }

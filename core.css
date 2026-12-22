@@ -43,17 +43,6 @@
   /* Radius: a fully rounded corner, not on the dimension scale (other radii use --global-dimension-*) */
   --global-radius-full: 9999px;
 
-  /* Z-index values: the number is the value, so any whole number has a slot. Products use the
-     semantic --layer-* names, not these. 1001, 9999 and 10000 are kept from today's products. */
-  --global-z-index-0: 0;
-  --global-z-index-10: 10;
-  --global-z-index-100: 100;
-  --global-z-index-1000: 1000;
-  --global-z-index-1001: 1001;
-  --global-z-index-2000: 2000;
-  --global-z-index-9999: 9999;
-  --global-z-index-10000: 10000;
-  --global-z-index-11000: 11000;
 
   /* Font sizes: number = px x 25 (14px is 350), so every whole px has a slot. Note the dimension
      scale counts differently (px / 8 x 100: 16px is dimension-200, but font-size-400). */
