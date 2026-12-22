@@ -1,8 +1,9 @@
 name: Release
 
-# A push to main whose tokens changed since the last release is tagged, then the products are told.
-# "Changed" compares tokens (names and values), not file text: comments and formatting never
-# release (scripts/release-plan.mjs). Minor bump; major if a token was removed or renamed.
+# A push to main whose tokens or fonts changed since the last release is tagged, then the products are
+# told. "Changed" compares tokens (names and values) and fonts (rules and files), not file text:
+# comments and formatting never release (scripts/release-plan.mjs). Minor bump; major if one was
+# removed or renamed.
 # Everything is computed from <last release>..HEAD, so a run cancelled by a newer push loses
 # nothing: the next run covers its changes.
 #
@@ -61,9 +62,9 @@ jobs:
             kind=$(node scripts/release-plan.mjs "$last")  # fails the job on any error
             IFS=. read -r major minor _ <<< "${last#v}"
             case "$kind" in
-              none)  echo "No token changed since $last; nothing to release."; exit 0 ;;
+              none)  echo "No token or font changed since $last; nothing to release."; exit 0 ;;
               minor) next="v${major}.$((minor + 1)).0" ;;
-              major) echo "Tokens were removed or renamed since $last: major version."
+              major) echo "Tokens or fonts were removed or renamed since $last: major version."
                      next="v$((major + 1)).0.0" ;;
               *)     echo "::error::release-plan.mjs printed '$kind'"; exit 1 ;;
             esac

@@ -1,0 +1,80 @@
+/*
+ * Sefaria design system: @font-face rules for the fonts Sefaria hosts itself. The files are in fonts/,
+ * each next to its license.
+ *
+ * Load this on the page (a <link>, or an import the bundler resolves), never inside a shadow root:
+ * browsers ignore @font-face there. A web component uses the faces its page declares.
+ *
+ * Not here, because the product loads them: Roboto, Heebo, Miriam Libre, Crimson Text and Noto Sans
+ * Samaritan (Google Fonts), and adobe-garamond-pro (Adobe Fonts; its files can't be redistributed).
+ *
+ * The unicode-ranges matter: the serif stacks in core.css list Cardo, Meltho and Noto Color Emoji
+ * first and count on each drawing only its own characters.
+ *
+ * Rules (checked by `npm run check`):
+ * - Only @font-face blocks, one descriptor per line, each with every descriptor below.
+ * - src is one file inside fonts/, as a relative path. No other url().
+ * - Every font file is used here and has a license file in its folder.
+ */
+
+/* Taamey Frank: Hebrew serif, with vowels and cantillation. Everything but the Latin letters. */
+@font-face {
+  font-family: "Taamey Frank";
+  src: url("./fonts/taamey-frank/TaameyFrankCLM-Medium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  unicode-range: U+0000-0040, U+005B-0060, U+007B-FB4F;
+}
+
+@font-face {
+  font-family: "Taamey Frank";
+  src: url("./fonts/taamey-frank/TaameyFrankCLM-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: bold;
+  unicode-range: U+0000-0040, U+005B-0060, U+007B-FB4F;
+}
+
+@font-face {
+  font-family: "Taamey Frank";
+  src: url("./fonts/taamey-frank/TaameyFrankCLM-MediumOblique.ttf") format("truetype");
+  font-style: italic;
+  font-weight: normal;
+  unicode-range: U+0000-0040, U+005B-0060, U+007B-FB4F;
+}
+
+@font-face {
+  font-family: "Taamey Frank";
+  src: url("./fonts/taamey-frank/TaameyFrankCLM-BoldOblique.ttf") format("truetype");
+  font-style: italic;
+  font-weight: bold;
+  unicode-range: U+0000-0040, U+005B-0060, U+007B-FB4F;
+}
+
+/* Cardo: Greek and combining marks only. */
+@font-face {
+  font-family: "Cardo";
+  src: url("./fonts/cardo/Cardo-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  unicode-range: U+0300-036F, U+0370-03FF, U+1D00-1D7F, U+1DBF, U+1F00-1FFF, U+2126, U+AB65, U+10140-1018F, U+101A0, U+1D200-1D24F;
+}
+
+/* Meltho: Syriac. Its license forbids modifying the file, so don't subset or convert it. */
+@font-face {
+  font-family: "Meltho";
+  src: url("./fonts/meltho/SyrCOMBatnan.otf") format("opentype");
+  font-style: normal;
+  font-weight: normal;
+  unicode-range: U+0700-074F;
+}
+
+/* Noto Color Emoji: flags only (the file is a subset with just those). Keep it declared even where no
+   flag is drawn: otherwise a copy installed on the device (Linux, Android) is used for digits and spaces
+   and changes the height of Hebrew lines. */
+@font-face {
+  font-family: "Noto Color Emoji";
+  src: url("./fonts/noto-color-emoji/NotoColorEmoji-flags.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
+  unicode-range: U+1F1E6-1F1FF;
+}
