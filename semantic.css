@@ -10,7 +10,8 @@
  * (--core-*, --global-*, --shadow-*), so a name without one is the one products use.
  *
  * Rules (checked by `npm run check`):
- * - Every value is var(--a-core-token), pointing at a token defined in core.css.
+ * - Every value is var(--a-core-token), pointing at a token defined in core.css. The exception is
+ *   layers (--layer-*), which hold a whole number directly: z-index isn't themed.
  * - Every block uses the selector `:root, :host` (see core.css).
  */
 
@@ -60,6 +61,8 @@
   --text-inverse: var(--core-base-white);
   --text-link: var(--core-navy-700);
   --text-link-hover: var(--core-navy-800);
+  /* A blue link inside reading content and topic text, where the old site used #4871BF / #4B71B7. */
+  --text-link-accent: var(--core-blue-500);
 
   /* Icon */
   --icon-default: var(--core-neutral-gray-1000);
@@ -93,8 +96,15 @@
   --border-default: var(--core-neutral-gray-200);
   --border-subtle: var(--core-neutral-gray-100);
   --border-strong: var(--core-navy-700);
+  /* A neutral border that stays visible against the page: callout cards, their carets, accent bars. */
+  --border-emphasis: var(--core-neutral-gray-300);
+  /* Deprecated: use --focus-ring for keyboard focus, --border-emphasis for a visible gray border.
+     Its gray is 1.6:1 on white, too light for a focus indicator. Removed in a later major release. */
   --border-focus: var(--core-neutral-gray-300);
   --border-transparent: var(--core-base-transparent);
+
+  /* Focus: the keyboard focus ring (outline on :focus-visible). */
+  --focus-ring: var(--core-blue-700);
 
   /* Module (the product's own color: Library navy; Sheets and DevPortal modes not added yet) */
   --module-primary: var(--core-navy-700);
@@ -149,4 +159,20 @@
   --category-essay-links-green: var(--core-brand-green-900);
   --category-reference-orange: var(--core-brand-orange-100);
   --category-beit-midrash-grey: var(--core-neutral-gray-800);
+
+  /* Layers (z-index) for things that escape their component: sticky, fixed and portaled UI.
+     Header, overlay and modal keep the values Sefaria, Reader Next and the Library Assistant use
+     today (1001, 9999, 10000), so switching to them changes no stacking. The other layers leave
+     gaps so a new layer fits between (e.g. 1500, 5000); there is no slot between overlay and modal.
+     Use calc(var(--layer-x) + 1) only for "just above x". Stacking inside a component (z-index
+     1 to 9) doesn't need a token. */
+  --layer-base: 0;
+  --layer-raised: 10;
+  --layer-sticky: 100;
+  --layer-shell: 1000;
+  --layer-header: 1001;
+  --layer-sheet: 2000;
+  --layer-overlay: 9999;
+  --layer-modal: 10000;
+  --layer-toast: 11000;
 }

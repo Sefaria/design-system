@@ -22,6 +22,13 @@ test('semantic pointing at core passes', () => {
   assert.deepEqual(errorsOf(core, block('  --semantic-text-link: var(--core-navy-700);')), []);
 });
 
+test('layers hold a whole number directly, and only a whole number', () => {
+  assert.deepEqual(errorsOf(core, block('  --layer-modal: 10000;\n  --layer-below: -1;')), []);
+  assert.equal(errorsOf(core, block('  --layer-modal: var(--core-white);')).length, 1);
+  assert.equal(errorsOf(core, block('  --layer-modal: 10px;')).length, 1);
+  assert.equal(errorsOf(core, block('  --text-z: 10;')).length, 1);
+});
+
 test('a raw semantic value fails, even marked unmapped', () => {
   assert.match(errorsOf(core, block('  --text-link: #18345D;'))[0], /must be var\(--a-core-token\)/);
   assert.equal(errorsOf(core, block('  --text-link: #18345D; /* unmapped */')).length, 1);

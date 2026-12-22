@@ -43,6 +43,43 @@
   /* Radius: a fully rounded corner, not on the dimension scale (other radii use --global-dimension-*) */
   --global-radius-full: 9999px;
 
+
+  /* Font sizes: number = px x 25 (14px is 350), so every whole px has a slot. Note the dimension
+     scale counts differently (px / 8 x 100: 16px is dimension-200, but font-size-400). */
+  --global-font-size-300: 12px;
+  --global-font-size-325: 13px;
+  --global-font-size-350: 14px;
+  --global-font-size-375: 15px;
+  --global-font-size-400: 16px;
+  --global-font-size-450: 18px;
+  --global-font-size-500: 20px;
+  --global-font-size-550: 22px;
+  --global-font-size-600: 24px;
+  --global-font-size-750: 30px;
+  --global-font-size-800: 32px;
+  --global-font-size-1000: 40px;
+  --global-font-size-1200: 48px;
+
+  /* Font families, copied from Sefaria-Project's static/css/fonts.scss (prod), in its exact order. Reader
+     Next's serif stacks had drifted (Cardo after Taamey Frank, no Noto Sans Samaritan); prod's order is the
+     intended one (Akiva and Yishai, 2026-12-22). Noto Sans Samaritan is there for Samaritan characters (e.g.
+     in BDB); products load it only for those characters.
+     REQUIRED before using serif-en or serif-he: the product must declare @font-face for "Cardo", "Meltho"
+     and "Noto Color Emoji" with exactly these unicode-ranges (copy the rules from fonts.scss):
+       Cardo: U+0300-036F, U+0370-03FF, U+1D00-1D7F, U+1DBF, U+1F00-1FFF, U+2126, U+AB65, U+10140-1018F, U+101A0, U+1D200-1D24F
+       Meltho: U+0700-074F
+       Noto Color Emoji: U+1F1E6-1F1FF
+     With those rules, these fonts draw only Greek and combining marks, Syriac and flags; Latin falls through
+     to Adobe Garamond and Hebrew to Taamey Frank. Without them, any installed copy is used for every
+     character: English renders in Cardo, and on Linux/Android Noto Color Emoji takes digits and spaces
+     and changes Hebrew line height. The Library Assistant doesn't declare these faces yet. */
+  --global-font-family-sans-en: "Roboto", "Helvetica Neue", Helvetica, sans-serif;
+  --global-font-family-sans-he: "Heebo", "Roboto", sans-serif;
+  --global-font-family-serif-en: "Cardo", "Meltho", "adobe-garamond-pro", "Taamey Frank", "Crimson Text", Georgia, "Times New Roman", serif, "Noto Sans Samaritan";
+  --global-font-family-serif-he: "Cardo", "Noto Color Emoji", "Taamey Frank", "adobe-garamond-pro", "Crimson Text", "Times New Roman", serif;
+  --global-font-family-secondary-en: "Miriam Libre", "Roboto", "Helvetica Neue", Helvetica, sans-serif;
+  --global-font-family-secondary-he: "Miriam Libre", "Heebo", "Roboto", sans-serif;
+
   /* Shadows (Foundations effect styles Shadows/shadow-*) */
   --shadow-small: 0 8px 16px 0 rgb(31 31 31 / 0.05), 0 1px 2px 0 rgb(31 31 31 / 0.04), 0 0 10px -1px rgb(83 83 83 / 0.04);
   --shadow-medium: 0 10px 20px 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.08);

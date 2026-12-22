@@ -6,6 +6,10 @@ export const DARK_SELECTOR = ':root[data-theme="dark"], :host([data-theme="dark"
 
 const DECL = /^(--[a-z0-9-]+)\s*:\s*([^;]+?)\s*;$/i;
 const VAR_REF = /^var\(\s*(--[a-z0-9-]+)\s*\)$/i;
+// Layers (z-index) are the one exception to "semantic points at core": z-index isn't themed, so a
+// core token named after its own value would add nothing. --layer-* tokens hold a whole number.
+const LAYER = /^--layer-[a-z0-9-]+$/;
+const INTEGER = /^-?\d+$/;
 // Values products may receive: colors, lengths, numbers, var(), calc(), rgb() and font names.
 // Products insert this CSS as text, but a value still shouldn't be able to carry markup, nested
 // rules, at-rules, url() or !important.
@@ -145,6 +149,12 @@ export function check(coreText, semanticText) {
       if (isBase) baseSemantic.add(d.name);
       else darkSemantic.push(d);
 
+      if (LAYER.test(d.name)) {
+        if (!INTEGER.test(d.value)) {
+          errors.push(`semantic.css:${d.line}: ${d.name} must be a whole number, got "${d.value}"`);
+        }
+        continue;
+      }
       const ref = d.value.match(VAR_REF);
       if (ref) {
         if (!coreNames.has(ref[1])) {
