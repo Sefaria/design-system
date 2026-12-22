@@ -5,11 +5,15 @@
   "private": true,
   "files": [
     "core.css",
-    "semantic.css"
+    "semantic.css",
+    "fonts.css",
+    "fonts"
   ],
   "exports": {
     "./core.css": "./core.css",
-    "./semantic.css": "./semantic.css"
+    "./semantic.css": "./semantic.css",
+    "./fonts.css": "./fonts.css",
+    "./fonts/*": "./fonts/*"
   },
   "scripts": {
     "check": "node scripts/check.mjs",

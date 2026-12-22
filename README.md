@@ -6,18 +6,19 @@ Sefaria's design tokens: core and semantic tokens as CSS variables, the source o
 |---|---|---|
 | `core.css` | The only raw values: color palette, dimension scale | Raw values only |
 | `semantic.css` | What a value is for (`--text-primary`) | Each value is `var(--a-core-token)`, except layers (`--layer-*`), which hold a whole number: z-index isn't themed |
+| `fonts.css` | `@font-face` rules for the fonts Sefaria hosts (files in `fonts/`) | Only relative paths into `fonts/`; each font has its license next to it |
 
 Products use semantic tokens. Product-specific variables (the Library Assistant's `--lc-*`) stay in the product and point at semantic tokens.
 
 Every block uses the selector `:root, :host`: on a page `:root` matches, inside a web component's shadow root `:host` does, so the same file works in both. Dark mode, when it comes, is a second block in `semantic.css` with `:root[data-theme="dark"], :host([data-theme="dark"])` that points semantic tokens at other core tokens.
 
-`npm run check` enforces the rules: the layers, exact selectors, one declaration per line, values limited to colors, lengths, numbers, `var()`, `calc()`, `rgb()` and font names (no `url()`, `!important` or markup), and no install scripts in `package.json`.
+`npm run check` enforces the rules: the layers, exact selectors, one declaration per line, values limited to colors, lengths, numbers, `var()`, `calc()`, `rgb()` and font names (no `url()`, `!important` or markup; `fonts.css` has its own rules), and no install scripts in `package.json`.
 
 ## Changing a token
 
 1. **Open a PR.** CI checks the rules. Removing or renaming a token needs the `breaking` label (CI checks it), because products use tokens by name.
 2. **Preview it.** A bot comment on the PR has the links: any Sefaria page outside production (a cauldron, staging, or local) opened with `?design_system=<commit>` loads the PR's CSS over the released one, on the page and in the Library Assistant. Nothing is built. `?design_system=<branch>` follows the branch (a push shows within about 5 minutes); add `&chatbot_version=<n>` for a Library Assistant PR's preview; `?design_system=clear` turns it off.
-3. **Merge** (one approval). If a token was added or changed its value since the last release, the merge is tagged as a release, `v1.4.0`; `v2.0.0` if a token was removed or renamed. Comments and formatting don't release. The tag is the version (`package.json` stays `0.0.0`).
+3. **Merge** (one approval). If a token or font was added or changed since the last release, the merge is tagged as a release, `v1.4.0`; `v2.0.0` if one was removed or renamed. Comments and formatting don't release. The tag is the version (`package.json` stays `0.0.0`).
 4. **The products update.** In each product the `sefaria-design-system` app opens (or updates) one PR, "fix(design-system): update to v1.4.0". Nothing changes in a product until that PR merges:
    - Sefaria-Project: merges itself once approved and CI passes; deploys to staging, then prod with the next promotion.
    - ai-chatbot: someone merges it once CI passes; it reaches chat-dev, then prod with the next `production` release.
@@ -32,7 +33,18 @@ Every block uses the selector `:root, :host`: on a page `:root` matches, inside 
 
 Products pin a tag; their CI checks that the lockfile installs that tag's commit and that the version isn't older than the base branch's. The CSS is copied into the product's build, so nothing is fetched at runtime (except a preview, outside production) and a rebuild gives the same result.
 
-The serif font tokens (`--global-font-family-serif-en`, `-serif-he`) need the product to declare range-limited `@font-face` rules for Cardo, Meltho and Noto Color Emoji first; see the comment above them in `core.css`.
+### Fonts
+
+The font family tokens name the fonts; `fonts.css` loads the ones Sefaria hosts itself: Taamey Frank, Cardo, Meltho and Noto Color Emoji (flags only). A product that uses `--global-font-family-serif-*` must load it, on the page and not inside a shadow root, where browsers ignore `@font-face`:
+
+- Served as files: serve `fonts.css` and `fonts/` side by side and link `fonts.css`.
+- Bundled: `import '@sefaria/design-system/fonts.css'`; the bundler has to handle `url()` in CSS and emit the font files. Not `?inline`: the paths wouldn't resolve.
+
+The product loads the rest itself: Roboto, Heebo, Miriam Libre, Crimson Text and Noto Sans Samaritan from Google Fonts (the last two only for the characters they're needed for), and adobe-garamond-pro from Sefaria's Adobe Fonts kit. One that isn't loaded falls through to the next font in the stack. Without the Adobe kit, English serif text mixes Georgia (letters) with Taamey Frank (digits and punctuation), so load the kit wherever `-serif-*` is used.
+
+`?design_system=` previews load `core.css` and `semantic.css` only, so they don't show a change to `fonts.css`; use `npm link`.
+
+To add a font: put the file and its license in a folder under `fonts/`, and add its `@font-face` to `fonts.css`. Adding or changing a font releases a minor version, removing one a major.
 
 To try local changes in a product, `npm link` this checkout there and restart its dev server (Vite doesn't watch `node_modules`). `npm link` rewrites `package.json` and the lockfile: restore them (`npm install github:Sefaria/design-system#vX.Y.Z`) before committing.
 
