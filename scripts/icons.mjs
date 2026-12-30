@@ -3,8 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const FIELDS = ['name', 'source', 'meaning', 'useFor', 'notFor', 'hebrew', 'looksLike', 'keywords'];
-const VALUES = { source: ['lucide', 'sefaria'], hebrew: ['same', 'flip'] };
+const FIELDS = ['name', 'source', 'meaning', 'useFor', 'notFor', 'hebrew', 'color', 'looksLike', 'keywords'];
+const VALUES = { source: ['lucide', 'sefaria'], hebrew: ['same', 'flip'], color: ['icon-muted', 'icon-error'] };
 
 // Products put these files in their pages, so only plain shapes are allowed: no script, style, link,
 // text or metadata, and no color or line weight of its own.
@@ -69,11 +69,11 @@ export const readSvgs = () =>
       .map((file) => [file.slice(0, -4), readFileSync(`icons/${file}`, 'utf8')]),
   );
 
-// Every icon -> its drawing and what it does in Hebrew, in the shape tokenValues returns, so
+// Every icon -> its drawing, its starting color and what it does in Hebrew, in the shape tokenValues returns, so
 // releaseKind treats a new or changed icon as minor and a removed one as major. The wording of an
 // entry doesn't count, like a comment in the CSS: it reaches the products with the next release.
 export const iconValues = (entries, svgs) =>
-  new Map(entries.map(({ name, hebrew }) => [`icon ${name}`, `${hebrew} ${svgs[name]}`]));
+  new Map(entries.map(({ name, hebrew, color }) => [`icon ${name}`, `${hebrew} ${color} ${svgs[name]}`]));
 
 export const iconValuesNow = () => iconValues(readEntries(), readSvgs());
 

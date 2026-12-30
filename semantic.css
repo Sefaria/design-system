@@ -74,7 +74,7 @@
 
   /* Icon */
   --icon-default: var(--core-neutral-gray-1000); /* the darker one: hover, or when a design asks for it */
-  --icon-muted: var(--core-neutral-gray-500); /* where every icon starts, unless a design says otherwise */
+  --icon-muted: var(--core-neutral-gray-500); /* where every icon but trash starts, unless a design says otherwise */
   --icon-disabled: var(--core-neutral-gray-400);
   --icon-inverse: var(--core-base-white);
   --icon-error: var(--core-validation-red-700); /* errors, and deleting for good */

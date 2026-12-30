@@ -57,7 +57,7 @@ export const findLucide = (tags, query) =>
 
 const show = (icon) =>
   `\n  ${icon.name}: ${icon.meaning}\n    Use for: ${icon.useFor}\n    Not for: ${icon.notFor}\n` +
-  `    Hebrew:  ${icon.hebrew === 'flip' ? 'flips' : 'stays the same'}\n    Looks like: ${icon.looksLike}`;
+  `    Hebrew:  ${icon.hebrew === 'flip' ? 'flips' : 'stays the same'}\n    Color:   --${icon.color}\n    Looks like: ${icon.looksLike}`;
 
 async function main(args) {
   const query = args.filter((a) => !a.startsWith('--')).join(' ').trim();

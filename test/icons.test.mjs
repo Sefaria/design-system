@@ -25,6 +25,7 @@ test('an entry needs every field, with a value that is allowed', () => {
   assert.match(only(missing)[0], /exactly these fields/);
   assert.match(only({ ...alone, useFor: ' ' })[0], /no valid useFor/);
   assert.match(only({ ...alone, hebrew: 'mirror' })[0], /no valid hebrew/);
+  assert.match(only({ ...alone, color: 'red' })[0], /no valid color/);
   assert.match(only({ ...alone, keywords: [] })[0], /no valid keywords/);
 });
 
@@ -58,6 +59,7 @@ test('a release: new or redrawn is minor, removed is major, wording is nothing',
   assert.equal(releaseKind(new Map(), before), 'minor');
   assert.equal(releaseKind(before, values(search, { search: svgs.x })), 'minor');
   assert.equal(releaseKind(before, values({ ...search, hebrew: 'flip' })), 'minor');
+  assert.equal(releaseKind(before, values({ ...search, color: 'icon-error' })), 'minor');
   assert.equal(releaseKind(before, values({ ...search, useFor: 'Something else' })), 'none');
   assert.equal(releaseKind(before, new Map()), 'major');
   assert.deepEqual(removedTokens(new Set(before.keys()), new Set()), ['icon search']);

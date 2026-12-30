@@ -49,7 +49,7 @@ To add a font: put the file and its license in a folder under `fonts/`, and add 
 
 ### Icons
 
-`icons/` holds the icons for Reader Next and the Library Assistant: one SVG file each, and `icons.json`, which says for every icon what it means, what to use it for, what not to use it for, what it does in Hebrew and what it looks like. The rules for choosing and drawing one are in [AGENTS.md](AGENTS.md), for people and coding agents alike.
+`icons/` holds the icons for Reader Next and the Library Assistant: one SVG file each, and `icons.json`, which says for every icon what it means, what to use it for, what not to use it for, what it does in Hebrew, what color it starts at and what it looks like. The rules for choosing and drawing one are in [AGENTS.md](AGENTS.md), for people and coding agents alike.
 
 - Find one: `npm run find-icon "delete a note"` here, or `node node_modules/@sefaria/design-system/icons/find.mjs "delete a note"` in a product.
 - Use one: import the file (`@sefaria/design-system/icons/trash.svg`) through the product's one Icon component. Don't paste SVG code into React or Svelte files.
