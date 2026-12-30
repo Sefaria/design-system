@@ -5,7 +5,7 @@ Sefaria's design tokens: core and semantic tokens as CSS variables, the source o
 | File | Holds | Rule |
 |---|---|---|
 | `core.css` | The only raw values: color palette, dimension scale | Raw values only |
-| `semantic.css` | What a value is for (`--text-primary`) | Each value is `var(--a-core-token)`, except layers (`--layer-*`), which hold a whole number: z-index isn't themed |
+| `semantic.css` | What a value is for (`--text-primary`) | Each value is `var(--a-core-token)` |
 | `fonts.css` | `@font-face` rules for the fonts Sefaria hosts (files in `fonts/`) | Only relative paths into `fonts/`; each font has its license next to it |
 
 Products use semantic tokens. Product-specific variables (the Library Assistant's `--lc-*`) stay in the product and point at semantic tokens.
