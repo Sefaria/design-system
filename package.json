@@ -1,21 +1,25 @@
 {
   "name": "@sefaria/design-system",
   "version": "0.0.0",
-  "description": "Sefaria's design system for code: core and semantic CSS variables, mirroring the Figma design system",
+  "description": "Sefaria's design system for code: core and semantic CSS variables, fonts and icons, mirroring the Figma design system",
   "private": true,
   "files": [
     "core.css",
     "semantic.css",
     "fonts.css",
-    "fonts"
+    "fonts",
+    "icons",
+    "AGENTS.md"
   ],
   "exports": {
     "./core.css": "./core.css",
     "./semantic.css": "./semantic.css",
     "./fonts.css": "./fonts.css",
-    "./fonts/*": "./fonts/*"
+    "./fonts/*": "./fonts/*",
+    "./icons/*": "./icons/*"
   },
   "scripts": {
+    "find-icon": "node icons/find.mjs",
     "check": "node scripts/check.mjs",
     "check:removals": "node scripts/check-removals.mjs",
     "test": "node --test test/*.test.mjs"
