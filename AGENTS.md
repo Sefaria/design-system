@@ -15,8 +15,8 @@ Everything the search knows is in `icons/icons.json`.
 
 ## Drawing it
 
-- **Color:** only `--icon-default`, `--icon-muted`, `--icon-disabled`, `--icon-inverse` or `--icon-error` (errors, and deleting for good). Never a hex value or a `--core-*` token.
-- **Hover:** the icon gets darker, from `--icon-muted` to `--icon-default`. It doesn't get a background. So a clickable icon starts at `--icon-muted`. This is about an icon on its own; a menu row that contains an icon can still highlight. Some buttons don't follow this yet: use it for new work, and don't copy the old ones.
+- **Color:** an icon is `--icon-muted` unless a design says otherwise, even beside darker text. Despite its name, `--icon-default` is not the starting color: it is the darker one, for hover or when a design asks for it. The other choices are `--icon-disabled`, `--icon-inverse` (on a dark background) and `--icon-error` (errors, and deleting for good). Never a hex value or a `--core-*` token. The SVG files have no color of their own and take the text color, so the Icon component has to set `--icon-muted`.
+- **Hover:** the icon gets darker, from `--icon-muted` to `--icon-default`. It doesn't get a background. This is about an icon on its own; a menu row that contains an icon can still highlight. Some buttons don't follow this yet: use it for new work, and don't copy the old ones.
 - **Size:** only `--icon-small` (12px), `--icon-medium` (18px) or `--icon-large` (24px). Use one size within a row or toolbar.
 - **Line weight:** leave it alone. It scales with the size.
 - **Hebrew:** follow the icon's `hebrew` value. `flip` means mirror it when the direction around it is right to left; `same` means never mirror it.
