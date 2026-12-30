@@ -77,6 +77,7 @@
   --icon-muted: var(--core-neutral-gray-500);
   --icon-disabled: var(--core-neutral-gray-400);
   --icon-inverse: var(--core-base-white);
+  --icon-error: var(--core-validation-red-700); /* errors, and deleting for good */
 
   /* Action */
   --action-primary: var(--core-navy-700);
