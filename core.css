@@ -43,7 +43,6 @@
   /* Radius: a fully rounded corner, not on the dimension scale (other radii use --global-dimension-*) */
   --global-radius-full: 9999px;
 
-
   /* Font sizes: number = px x 25 (14px is 350), so every whole px has a slot. Note the dimension
      scale counts differently (px / 8 x 100: 16px is dimension-200, but font-size-400). */
   --global-font-size-300: 12px;
