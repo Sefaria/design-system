@@ -31,7 +31,7 @@ jobs:
 
       # Products use tokens by name: removing or renaming one needs the `breaking` label, which
       # also makes the release a new major version.
-      - name: Removed tokens need the breaking label
+      - name: Removed tokens and fonts need the breaking label
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
