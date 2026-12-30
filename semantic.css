@@ -47,14 +47,14 @@
   --radius-xlarge: var(--global-dimension-250);
   --radius-full: var(--global-radius-full); /* pills, and circles on square elements */
 
-  /* Shadow, by size. 2xlarge is not the deepest: it is an even glow around the edge, for a hovered or
-     pressed card. */
-  --shadow-xsmall: var(--global-shadow-xsmall);
-  --shadow-small: var(--global-shadow-small);
-  --shadow-medium: var(--global-shadow-medium);
-  --shadow-large: var(--global-shadow-large);
-  --shadow-xlarge: var(--global-shadow-xlarge);
-  --shadow-2xlarge: var(--global-shadow-2xlarge);
+  /* Shadow, by size. The comments say where each one goes; pick by that, not by how deep it looks.
+     2xlarge is not the deepest: it is an even glow around the edge. */
+  --shadow-xsmall: var(--global-shadow-xsmall); /* the default: dropdowns, cards, buttons, headers, tooltips */
+  --shadow-small: var(--global-shadow-small); /* search result cards, and soft panels like the text display menu */
+  --shadow-medium: var(--global-shadow-medium); /* drawers and select menus */
+  --shadow-large: var(--global-shadow-large); /* a docked panel, like the Library Assistant's */
+  --shadow-xlarge: var(--global-shadow-xlarge); /* dialogs, over a backdrop */
+  --shadow-2xlarge: var(--global-shadow-2xlarge); /* a search result card when hovered or pressed */
 
   /* Icon size */
   --icon-small: var(--global-dimension-150);
