@@ -1,12 +1,13 @@
 # Sefaria design system
 
-Sefaria's design tokens: core and semantic tokens as CSS variables, the source of truth for every product (Figma is not kept in sync). Used by the Library Assistant (`Sefaria/ai-chatbot`, bundled into the widget) and Sefaria-Project (served as `static/design-system/*.css` from `node_modules`, loaded in `base.html`).
+Sefaria's design tokens (core and semantic, as CSS variables), fonts and icons: the source of truth for every product (Figma is not kept in sync). Used by the Library Assistant (`Sefaria/ai-chatbot`, bundled into the widget) and Sefaria-Project (served as `static/design-system/*.css` from `node_modules`, loaded in `base.html`).
 
 | File | Holds | Rule |
 |---|---|---|
 | `core.css` | The only raw values: color palette, dimension scale | Raw values only |
 | `semantic.css` | What a value is for (`--text-primary`) | Each value is `var(--a-core-token)` |
 | `fonts.css` | `@font-face` rules for the fonts Sefaria hosts (files in `fonts/`) | Only relative paths into `fonts/`; each font has its license next to it |
+| `icons/` | The icon set: SVG files, and `icons.json` with what each one means | Every file has an entry and every entry a file; plain shapes only |
 
 Products use semantic tokens. Product-specific variables (the Library Assistant's `--lc-*`) stay in the product and point at semantic tokens.
 
@@ -18,7 +19,7 @@ Every block uses the selector `:root, :host`: on a page `:root` matches, inside 
 
 1. **Open a PR.** CI checks the rules. Removing or renaming a token needs the `breaking` label (CI checks it), because products use tokens by name.
 2. **Preview it.** A bot comment on the PR has the links: any Sefaria page outside production (a cauldron, staging, or local) opened with `?design_system=<commit>` loads the PR's CSS over the released one, on the page and in the Library Assistant. Nothing is built. `?design_system=<branch>` follows the branch (a push shows within about 5 minutes); add `&chatbot_version=<n>` for a Library Assistant PR's preview; `?design_system=clear` turns it off.
-3. **Merge** (one approval). If a token or font was added or changed since the last release, the merge is tagged as a release, `v1.4.0`; `v2.0.0` if one was removed or renamed. Comments and formatting don't release. The tag is the version (`package.json` stays `0.0.0`).
+3. **Merge** (one approval). If a token, font or icon was added or changed since the last release, the merge is tagged as a release, `v1.4.0`; `v2.0.0` if one was removed or renamed. Comments, formatting and the wording of an icon's entry don't release. The tag is the version (`package.json` stays `0.0.0`).
 4. **The products update.** In each product the `sefaria-design-system` app opens (or updates) one PR, "fix(design-system): update to v1.4.0". Nothing changes in a product until that PR merges:
    - Sefaria-Project: merges itself once approved and CI passes; deploys to staging, then prod with the next promotion.
    - ai-chatbot: someone merges it once CI passes; it reaches chat-dev, then prod with the next `production` release.
@@ -45,6 +46,18 @@ The product loads the rest itself: Roboto, Heebo, Miriam Libre, Crimson Text and
 `?design_system=` previews load `core.css` and `semantic.css` only, so they don't show a change to `fonts.css`; use `npm link`.
 
 To add a font: put the file and its license in a folder under `fonts/`, and add its `@font-face` to `fonts.css`. Adding or changing a font releases a minor version, removing one a major.
+
+### Icons
+
+`icons/` holds the icons for Reader Next and the Library Assistant: one SVG file each, and `icons.json`, which says for every icon what it means, what to use it for, what not to use it for, what it does in Hebrew, what color it starts at and what it looks like. The rules for choosing and drawing one are in [AGENTS.md](AGENTS.md), for people and coding agents alike.
+
+- Find one: `npm run find-icon "delete a note"` here, or `node node_modules/@sefaria/design-system/icons/find.mjs "delete a note"` in a product.
+- Use one: import the file (`@sefaria/design-system/icons/trash.svg`) through the product's one Icon component. Don't paste SVG code into React or Svelte files.
+- Point agents to it: a product's own CLAUDE.md or AGENTS.md has to say to read `node_modules/@sefaria/design-system/AGENTS.md`; they don't look inside a package by themselves.
+
+To add an icon: add `icons/<name>.svg` and its entry in `icons.json`; `npm run check` says what's missing. Use Lucide's name for a Lucide icon. A new or changed drawing releases a minor version, a removed icon a major. New wording alone doesn't release; it goes out with the next one.
+
+Previews (`?design_system=`) load the CSS only, so they don't show icons; use `npm link`.
 
 To try local changes in a product, `npm link` this checkout there and restart its dev server (Vite doesn't watch `node_modules`). `npm link` rewrites `package.json` and the lockfile: restore them (`npm install github:Sefaria/design-system#vX.Y.Z`) before committing.
 
