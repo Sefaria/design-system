@@ -7,6 +7,7 @@ Sefaria's design tokens (core and semantic, as CSS variables), fonts and icons: 
 | `core.css` | The only raw values: color palette, dimension scale | Raw values only |
 | `semantic.css` | What a value is for (`--text-primary`) | Each value is `var(--a-core-token)` |
 | `fonts.css` | `@font-face` rules for the fonts Sefaria hosts (files in `fonts/`) | Only relative paths into `fonts/`; each font has its license next to it |
+| `site/` | The site that shows all of this to people | Built from the files above; no token or icon is written there by hand |
 | `icons/` | The icon set: SVG files, and `icons.json` with what each one means | Every file has an entry and every entry a file; plain shapes only |
 
 Products use semantic tokens. Product-specific variables (the Library Assistant's `--lc-*`) stay in the product and point at semantic tokens.
@@ -60,6 +61,14 @@ To add an icon: add `icons/<name>.svg` and its entry in `icons.json`; `npm run c
 Previews (`?design_system=`) load the CSS only, so they don't show icons; use `npm link`.
 
 To try local changes in a product, `npm link` this checkout there and restart its dev server (Vite doesn't watch `node_modules`). `npm link` rewrites `package.json` and the lockfile: restore them (`npm install github:Sefaria/design-system#vX.Y.Z`) before committing.
+
+## The site
+
+`site/` is a browsable version of the system: every token, and every icon with search, categories and a playground. `npm run site` builds it into `site/dist/`, plain files any static host can serve (`python3 -m http.server -d site/dist` to see it locally). It isn't part of the package products install.
+
+- Names, values and icons come from the files above, so a change there shows up on the next build.
+- A comment beside a token in the CSS is its note on the site. To document a token, write that comment.
+- `site/icon-groups.json` sorts the icons into categories: ours, and Lucide's own. An icon missing from it still shows, under "Not grouped yet".
 
 ## Setup (once)
 
