@@ -20,6 +20,7 @@
   },
   "scripts": {
     "find-icon": "node icons/find.mjs",
+    "site": "node site/build.mjs",
     "check": "node scripts/check.mjs",
     "check:removals": "node scripts/check-removals.mjs",
     "test": "node --test test/*.test.mjs"

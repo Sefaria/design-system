@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sefaria design system</title>
+<meta name="claude:search" content="A reference site for Sefaria's design system, like IBM Carbon or monday.com Vibe. People search icons by meaning or by look, browse them by category, try each one in the approved colors, states and sizes, and look up color, type, spacing, corner and shadow tokens. White pages with a sidebar and a navy header.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Miriam+Libre:wght@400;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="core.css">
+<link rel="stylesheet" href="semantic.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <button id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav"></button>
+  <a class="brand" href="#home">Sefaria <span>design system</span></a>
+  <div class="find" role="search">
+    <span id="find-icon"></span>
+    <input id="find" type="search" placeholder="Search icons and tokens" aria-label="Search icons and tokens" autocomplete="off">
+    <div id="found" hidden></div>
+  </div>
+</header>
+<p id="notice" hidden></p>
+<div id="shell">
+  <nav id="nav" aria-label="Design system"></nav>
+  <main id="main" tabindex="-1"><p>Loading the design system.</p></main>
+</div>
+<div id="toast" role="status"></div>
+<script type="module" src="site.js"></script>
+</body>
+</html>
