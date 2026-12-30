@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Fails if a token that exists at <base-ref> is removed (or renamed), unless BREAKING=true.
+// Fails if a token or font face that exists at <base-ref> is removed (or renamed), unless BREAKING=true.
 // Products use tokens by name, so removing one breaks them; CI sets BREAKING from the PR's
 // `breaking` label, which also makes the release a major version. Changing a value is fine.
 // Usage: BREAKING=true|false node scripts/check-removals.mjs <base-ref>
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fontValuesAt, fontValuesNow } from './fonts.mjs';
 import { removedTokens, tokenKeys } from './tokens.mjs';
 
 const base = process.argv[2];
@@ -32,16 +33,19 @@ const atBase = (file) => {
 };
 
 const removed = removedTokens(
-  tokenKeys(atBase('core.css'), atBase('semantic.css')),
-  tokenKeys(readFileSync('core.css', 'utf8'), readFileSync('semantic.css', 'utf8')),
+  new Set([...tokenKeys(atBase('core.css'), atBase('semantic.css')), ...fontValuesAt(base).keys()]),
+  new Set([
+    ...tokenKeys(readFileSync('core.css', 'utf8'), readFileSync('semantic.css', 'utf8')),
+    ...fontValuesNow().keys(),
+  ]),
 );
 
 if (!removed.length) {
-  console.log('No token removed.');
+  console.log('No token or font removed.');
 } else if (process.env.BREAKING === 'true') {
   console.log(`Removed (the PR is labeled breaking, so this releases a new major version):\n  ${removed.join('\n  ')}`);
 } else {
-  console.error(`These tokens are removed or renamed, and products may still use them:\n  ${removed.join('\n  ')}`);
+  console.error(`These tokens or fonts are removed or renamed, and products may still use them:\n  ${removed.join('\n  ')}`);
   console.error('\nAdd the `breaking` label to the PR, and make sure the products stop using them.');
   process.exit(1);
 }
